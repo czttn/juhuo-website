@@ -1,16 +1,16 @@
 # 逆向工程
 
-**目的**：分析现有代码库并生成综合设计工件
+**目的**：分析现有代码库并生成全面的设计产物
 
-**执行条件**：检测到棕地项目（在工作区中发现现有代码）
+**执行时机**：检测到棕地项目（在工作空间中发现现有代码）
 
-**跳过条件**：绿地项目（无现有代码）
+**跳过时机**：绿地项目（无现有代码）
 
-**重新运行行为**：即使工件存在，当检测到棕地项目时也始终重新运行。这确保工件反映当前代码状态
+**重新运行行为**：即使产物存在，在检测到棕地项目时始终重新运行。这确保产物反映当前代码状态
 
 ## 步骤 1：多包发现
 
-### 1.1 扫描工作区
+### 1.1 扫描工作空间
 - 所有包（不仅仅是提到的包）
 - 通过配置文件的包关系
 - 包类型：应用程序、CDK/基础设施、模型、客户端、测试
@@ -18,10 +18,10 @@
 ### 1.2 理解业务上下文
 - 系统整体实现的核心业务
 - 每个包的业务概述
-- 系统中实现的业务交易列表
+- 系统中实现的业务事务列表
 
 ### 1.3 基础设施发现
-- CDK 包（带有 CDK 依赖的 package.json）
+- CDK 包（带有 CDK 依赖项的 package.json）
 - Terraform（.tf 文件）
 - CloudFormation（.yaml/.json 模板）
 - 部署脚本
@@ -40,7 +40,7 @@
 ### 1.6 代码质量分析
 - 编程语言和框架
 - 测试覆盖率指标
-- 代码检查配置
+- Linting 配置
 - CI/CD 管道
 
 ## 步骤 1：生成业务概述文档
@@ -48,20 +48,20 @@
 创建 `aidlc-docs/inception/reverse-engineering/business-overview.md`：
 
 ```markdown
-# 业务概述
+# Business Overview
 
-## 业务上下文图
-[显示业务上下文的 Mermaid 图表]
+## Business Context Diagram
+[Mermaid diagram showing the Business Context]
 
-## 业务描述
-- **业务描述**：[系统功能的整体业务描述]
-- **业务交易**：[系统实现的业务交易列表及其描述]
-- **业务词典**：[系统遵循的业务词典术语及其含义]
+## Business Description
+- **Business Description**: [Overall Business description of what the system does]
+- **Business Transactions**: [List of Business Transactions that the system implements and their descriptions]
+- **Business Dictionary**: [Business dictionary terms that the system follows and their meaning]
 
-## 组件级业务描述
-### [包/组件名称]
-- **目的**：[从业务角度它做什么]
-- **职责**：[关键职责]
+## Component Level Business Descriptions
+### [Package/Component Name]
+- **Purpose**: [What it does from the business perspective]
+- **Responsibilities**: [Key responsibilities]
 ```
 
 ## 步骤 2：生成架构文档
@@ -69,33 +69,33 @@
 创建 `aidlc-docs/inception/reverse-engineering/architecture.md`：
 
 ```markdown
-# 系统架构
+# System Architecture
 
-## 系统概述
-[系统的高级描述]
+## System Overview
+[High-level description of the system]
 
-## 架构图
-[显示所有包、服务、数据存储、关系的 Mermaid 图表]
+## Architecture Diagram
+[Mermaid diagram showing all packages, services, data stores, relationships]
 
-## 组件描述
-### [包/组件名称]
-- **目的**：[它做什么]
-- **职责**：[关键职责]
-- **依赖关系**：[它依赖什么]
-- **类型**：[应用程序/基础设施/模型/客户端/测试]
+## Component Descriptions
+### [Package/Component Name]
+- **Purpose**: [What it does]
+- **Responsibilities**: [Key responsibilities]
+- **Dependencies**: [What it depends on]
+- **Type**: [Application/Infrastructure/Model/Client/Test]
 
-## 数据流
-[关键工作流的 Mermaid 序列图]
+## Data Flow
+[Mermaid sequence diagram of key workflows]
 
-## 集成点
-- **外部 API**：[带目的的列表]
-- **数据库**：[带目的的列表]
-- **第三方服务**：[带目的的列表]
+## Integration Points
+- **External APIs**: [List with purposes]
+- **Databases**: [List with purposes]
+- **Third-party Services**: [List with purposes]
 
-## 基础设施组件
-- **CDK 堆栈**：[带目的的列表]
-- **部署模型**：[描述]
-- **网络**：[VPC、子网、安全组]
+## Infrastructure Components
+- **CDK Stacks**: [List with purposes]
+- **Deployment Model**: [Description]
+- **Networking**: [VPC, subnets, security groups]
 ```
 
 ## 步骤 3：生成代码结构文档
@@ -103,32 +103,32 @@
 创建 `aidlc-docs/inception/reverse-engineering/code-structure.md`：
 
 ```markdown
-# 代码结构
+# Code Structure
 
-## 构建系统
-- **类型**：[Maven/Gradle/npm/Brazil]
-- **配置**：[关键构建文件和设置]
+## Build System
+- **Type**: [Maven/Gradle/npm/Brazil]
+- **Configuration**: [Key build files and settings]
 
-## 关键类/模块
-[Mermaid 类图或模块层次结构]
+## Key Classes/Modules
+[Mermaid class diagram or module hierarchy]
 
-### 现有文件清单
-[列出所有源文件及其目的 - 这些是棕地项目中修改的候选文件]
+### Existing Files Inventory
+[List all source files with their purposes - these are candidates for modification in brownfield projects]
 
-**示例格式**：
-- `[path/to/file]` - [目的/职责]
+**Example format**:
+- `[path/to/file]` - [Purpose/responsibility]
 
-## 设计模式
-### [模式名称]
-- **位置**：[使用位置]
-- **目的**：[使用原因]
-- **实现**：[实现方式]
+## Design Patterns
+### [Pattern Name]
+- **Location**: [Where used]
+- **Purpose**: [Why used]
+- **Implementation**: [How implemented]
 
-## 关键依赖关系
-### [依赖名称]
-- **版本**：[版本号]
-- **使用**：[如何和在哪里使用]
-- **目的**：[为什么需要]
+## Critical Dependencies
+### [Dependency Name]
+- **Version**: [Version number]
+- **Usage**: [How and where used]
+- **Purpose**: [Why needed]
 ```
 
 ## 步骤 4：生成 API 文档
@@ -136,27 +136,27 @@
 创建 `aidlc-docs/inception/reverse-engineering/api-documentation.md`：
 
 ```markdown
-# API 文档
+# API Documentation
 
-## REST API
-### [端点名称]
-- **方法**：[GET/POST/PUT/DELETE]
-- **路径**：[/api/path]
-- **目的**：[它做什么]
-- **请求**：[请求格式]
-- **响应**：[响应格式]
+## REST APIs
+### [Endpoint Name]
+- **Method**: [GET/POST/PUT/DELETE]
+- **Path**: [/api/path]
+- **Purpose**: [What it does]
+- **Request**: [Request format]
+- **Response**: [Response format]
 
-## 内部 API
-### [接口/类名称]
-- **方法**：[带签名的列表]
-- **参数**：[参数描述]
-- **返回类型**：[返回类型描述]
+## Internal APIs
+### [Interface/Class Name]
+- **Methods**: [List with signatures]
+- **Parameters**: [Parameter descriptions]
+- **Return Types**: [Return type descriptions]
 
-## 数据模型
-### [模型名称]
-- **字段**：[字段描述]
-- **关系**：[相关模型]
-- **验证**：[验证规则]
+## Data Models
+### [Model Name]
+- **Fields**: [Field descriptions]
+- **Relationships**: [Related models]
+- **Validation**: [Validation rules]
 ```
 
 ## 步骤 5：生成组件清单
@@ -164,26 +164,26 @@
 创建 `aidlc-docs/inception/reverse-engineering/component-inventory.md`：
 
 ```markdown
-# 组件清单
+# Component Inventory
 
-## 应用程序包
-- [包名称] - [目的]
+## Application Packages
+- [Package name] - [Purpose]
 
-## 基础设施包
-- [包名称] - [CDK/Terraform] - [目的]
+## Infrastructure Packages
+- [Package name] - [CDK/Terraform] - [Purpose]
 
-## 共享包
-- [包名称] - [模型/工具/客户端] - [目的]
+## Shared Packages
+- [Package name] - [Models/Utilities/Clients] - [Purpose]
 
-## 测试包
-- [包名称] - [集成/负载/单元] - [目的]
+## Test Packages
+- [Package name] - [Integration/Load/Unit] - [Purpose]
 
-## 总计数
-- **总包数**：[数量]
-- **应用程序**：[数量]
-- **基础设施**：[数量]
-- **共享**：[数量]
-- **测试**：[数量]
+## Total Count
+- **Total Packages**: [Number]
+- **Application**: [Number]
+- **Infrastructure**: [Number]
+- **Shared**: [Number]
+- **Test**: [Number]
 ```
 
 ## 步骤 6：生成技术栈文档
@@ -191,22 +191,22 @@
 创建 `aidlc-docs/inception/reverse-engineering/technology-stack.md`：
 
 ```markdown
-# 技术栈
+# Technology Stack
 
-## 编程语言
-- [语言] - [版本] - [使用]
+## Programming Languages
+- [Language] - [Version] - [Usage]
 
-## 框架
-- [框架] - [版本] - [目的]
+## Frameworks
+- [Framework] - [Version] - [Purpose]
 
-## 基础设施
-- [服务] - [目的]
+## Infrastructure
+- [Service] - [Purpose]
 
-## 构建工具
-- [工具] - [版本] - [目的]
+## Build Tools
+- [Tool] - [Version] - [Purpose]
 
-## 测试工具
-- [工具] - [版本] - [目的]
+## Testing Tools
+- [Tool] - [Version] - [Purpose]
 ```
 
 ## 步骤 7：生成依赖关系文档
@@ -214,20 +214,20 @@
 创建 `aidlc-docs/inception/reverse-engineering/dependencies.md`：
 
 ```markdown
-# 依赖关系
+# Dependencies
 
-## 内部依赖关系
-[显示包依赖关系的 Mermaid 图表]
+## Internal Dependencies
+[Mermaid diagram showing package dependencies]
 
-### [包 A] 依赖于 [包 B]
-- **类型**：[编译/运行时/测试]
-- **原因**：[依赖关系存在的原因]
+### [Package A] depends on [Package B]
+- **Type**: [Compile/Runtime/Test]
+- **Reason**: [Why dependency exists]
 
-## 外部依赖关系
-### [依赖名称]
-- **版本**：[版本]
-- **目的**：[使用原因]
-- **许可证**：[许可证类型]
+## External Dependencies
+### [Dependency Name]
+- **Version**: [Version]
+- **Purpose**: [Why used]
+- **License**: [License type]
 ```
 
 ## 步骤 8：生成代码质量评估
@@ -235,24 +235,24 @@
 创建 `aidlc-docs/inception/reverse-engineering/code-quality-assessment.md`：
 
 ```markdown
-# 代码质量评估
+# Code Quality Assessment
 
-## 测试覆盖率
-- **整体**：[百分比或好/一般/差/无]
-- **单元测试**：[状态]
-- **集成测试**：[状态]
+## Test Coverage
+- **Overall**: [Percentage or Good/Fair/Poor/None]
+- **Unit Tests**: [Status]
+- **Integration Tests**: [Status]
 
-## 代码质量指标
-- **代码检查**：[已配置/未配置]
-- **代码风格**：[一致/不一致]
-- **文档**：[好/一般/差]
+## Code Quality Indicators
+- **Linting**: [Configured/Not configured]
+- **Code Style**: [Consistent/Inconsistent]
+- **Documentation**: [Good/Fair/Poor]
 
-## 技术债务
-- [问题描述和位置]
+## Technical Debt
+- [Issue description and location]
 
-## 模式和反模式
-- **良好模式**：[列表]
-- **反模式**：[带位置的列表]
+## Patterns and Anti-patterns
+- **Good Patterns**: [List]
+- **Anti-patterns**: [List with locations]
 ```
 
 ## 步骤 9：创建时间戳文件
@@ -260,14 +260,14 @@
 创建 `aidlc-docs/inception/reverse-engineering/reverse-engineering-timestamp.md`：
 
 ```markdown
-# 逆向工程元数据
+# Reverse Engineering Metadata
 
-**分析日期**：[ISO 时间戳]
-**分析器**：AI-DLC
-**工作区**：[工作区路径]
-**分析的总文件数**：[数量]
+**Analysis Date**: [ISO timestamp]
+**Analyzer**: AI-DLC
+**Workspace**: [Workspace path]
+**Total Files Analyzed**: [Number]
 
-## 生成的工件
+## Artifacts Generated
 - [x] architecture.md
 - [x] code-structure.md
 - [x] api-documentation.md
@@ -282,30 +282,30 @@
 更新 `aidlc-docs/aidlc-state.md`：
 
 ```markdown
-## 逆向工程状态
-- [x] 逆向工程 - 在 [时间戳] 完成
-- **工件位置**：aidlc-docs/inception/reverse-engineering/
+## Reverse Engineering Status
+- [x] Reverse Engineering - Completed on [timestamp]
+- **Artifacts Location**: aidlc-docs/inception/reverse-engineering/
 ```
 
-## 步骤 11：向用户展示完成消息
+## 步骤 11：向用户呈现完成消息
 
 ```markdown
-# 🔍 逆向工程完成
+# 🔍 Reverse Engineering Complete
 
-[AI 生成的分析关键发现摘要，以项目符号形式]
+[AI-generated summary of key findings from analysis in the form of bullet points]
 
-> **📋 <u>**需要审查：**</u>**  
-> 请检查逆向工程工件：`aidlc-docs/inception/reverse-engineering/`
+> **📋 <u>**REVIEW REQUIRED:**</u>**  
+> Please examine the reverse engineering artifacts at: `aidlc-docs/inception/reverse-engineering/`
 
-> **🚀 <u>**下一步？**</u>**
+> **🚀 <u>**WHAT'S NEXT?**</u>**
 >
-> **您可以：**
+> **You may:**
 >
-> 🔧 **请求变更** - 如需要，要求修改逆向工程分析
-> ✅ **批准并继续** - 批准分析并继续到 **需求分析**
+> 🔧 **Request Changes** - Ask for modifications to the reverse engineering analysis if required
+> ✅ **Approve & Continue** - Approve analysis and proceed to **Requirements Analysis**
 ```
 
 ## 步骤 12：等待用户批准
 
-- **必须**：在用户明确批准之前不要继续
-- **必须**：在 audit.md 中记录用户的响应，包含完整的原始输入
+- **强制性**：在用户明确批准之前不要继续
+- **强制性**：在 audit.md 中记录用户的完整原始输入响应

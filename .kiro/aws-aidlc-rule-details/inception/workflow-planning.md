@@ -4,9 +4,9 @@
 
 **始终执行**：此阶段在理解需求和范围后始终运行
 
-## 步骤1：加载所有先前上下文
+## 步骤 1：加载所有先前的上下文
 
-### 1.1 加载逆向工程工件（如果是棕地项目）
+### 1.1 加载逆向工程产物（如果是棕地项目）
 - architecture.md
 - component-inventory.md
 - technology-stack.md
@@ -20,9 +20,9 @@
 - stories.md
 - personas.md
 
-## 步骤2：详细范围和影响分析
+## 步骤 2：详细的范围和影响分析
 
-**现在我们有了完整的上下文（需求+故事），执行详细分析：**
+**现在我们有了完整的上下文（需求 + 故事），执行详细分析：**
 
 ### 2.1 转换范围检测（仅限棕地项目）
 
@@ -31,19 +31,19 @@
 #### 架构转换
 - **单组件变更** vs **架构转换**
 - **基础设施变更** vs **应用程序变更**
-- **部署模型变更**（Lambda→容器，EC2→无服务器等）
+- **部署模型变更**（Lambda→Container、EC2→Serverless 等）
 
 #### 相关组件识别
 对于转换，识别：
 - 需要更新的**基础设施代码**
-- 需要变更的**CDK堆栈**
-- **API网关**配置
+- 需要变更的 **CDK 堆栈**
+- **API Gateway** 配置
 - **负载均衡器**需求
-- 需要的**网络**变更
+- 所需的**网络**变更
 - **监控/日志**适配
 
 #### 跨包影响
-- 需要更新的**CDK基础设施**包
+- 需要更新的 **CDK 基础设施**包
 - 需要版本更新的**共享模型**
 - 需要端点变更的**客户端库**
 - 需要新测试场景的**测试包**
@@ -52,114 +52,114 @@
 
 #### 影响领域
 1. **面向用户的变更**：这是否影响用户体验？
-2. **结构变更**：这是否改变系统架构？
-3. **数据模型变更**：这是否影响数据库架构或数据结构？
-4. **API变更**：这是否影响接口或合约？
-5. **NFR影响**：这是否影响性能、安全或可扩展性？
+2. **结构性变更**：这是否改变系统架构？
+3. **数据模型变更**：这是否影响数据库模式或数据结构？
+4. **API 变更**：这是否影响接口或契约？
+5. **NFR 影响**：这是否影响性能、安全性或可扩展性？
 
 #### 应用层影响（如果适用）
 - **代码变更**：新入口点、适配器、配置
-- **依赖关系**：新库、框架变更
+- **依赖项**：新库、框架变更
 - **配置**：环境变量、配置文件
 - **测试**：单元测试、集成测试
 
 #### 基础设施层影响（如果适用）
-- **部署模型**：Lambda→ECS，EC2→Fargate等
+- **部署模型**：Lambda→ECS、EC2→Fargate 等
 - **网络**：VPC、安全组、负载均衡器
 - **存储**：持久卷、共享存储
 - **扩展**：自动扩展策略、容量规划
 
-#### 运营层影响（如果适用）
+#### 运维层影响（如果适用）
 - **监控**：CloudWatch、自定义指标、仪表板
 - **日志**：日志聚合、结构化日志
 - **告警**：告警配置、通知渠道
-- **部署**：CI/CD管道变更、回滚策略
+- **部署**：CI/CD 管道变更、回滚策略
 
 ### 2.3 组件关系映射（仅限棕地项目）
 
 **如果是棕地项目**，创建组件依赖图：
 
 ```markdown
-## 组件关系
-- **主要组件**：[正在变更的包]
-- **基础设施组件**：[CDK/Terraform包]
-- **共享组件**：[模型、工具、客户端]
-- **依赖组件**：[调用此组件的服务]
-- **支持组件**：[监控、日志、部署]
+## Component Relationships
+- **Primary Component**: [Package being changed]
+- **Infrastructure Components**: [CDK/Terraform packages]
+- **Shared Components**: [Models, utilities, clients]
+- **Dependent Components**: [Services that call this component]
+- **Supporting Components**: [Monitoring, logging, deployment]
 ```
 
 对于每个相关组件：
-- **变更类型**：主要、次要、仅配置
-- **变更原因**：直接依赖、部署模型、网络
-- **变更优先级**：关键、重要、可选
+- **Change Type**: Major, Minor, Configuration-only
+- **Change Reason**: Direct dependency, deployment model, networking
+- **Change Priority**: Critical, Important, Optional
 
 ### 2.4 风险评估
 
 评估风险级别：
-1. **低**：孤立变更，易于回滚，理解充分
-2. **中等**：多个组件，中等回滚，一些未知因素
-3. **高**：系统级影响，复杂回滚，重大未知因素
-4. **关键**：生产关键，难以回滚，高不确定性
+1. **低**：隔离变更，易于回滚，充分理解
+2. **中**：多个组件，中等回滚，一些未知因素
+3. **高**：系统范围影响，复杂回滚，重大未知因素
+4. **关键**：生产关键，难以回滚，高度不确定性
 
 ## 步骤 3：阶段确定
 
-### 3.1 用户故事 - 已执行或跳过？
-**已执行**：移至下一个确定
-**未执行 - 执行条件**：
+### 3.1 用户故事 - 已执行还是跳过？
+**已执行**：转到下一个确定
+**未执行 - 执行如果**：
 - 多个用户角色
 - 用户体验影响
 - 需要验收标准
 - 需要团队协作
 
-**跳过条件**：
+**跳过如果**：
 - 内部重构
-- 有明确重现步骤的错误修复
+- 有明确重现的错误修复
 - 技术债务减少
 - 基础设施变更
 
-### 3.2 应用程序设计 - 执行条件：
+### 3.2 应用设计 - 执行如果：
 - 需要新组件或服务
 - 需要定义组件方法和业务规则
 - 需要服务层设计
 - 需要澄清组件依赖关系
 
-**跳过条件**：
-- 现有组件边界内的变更
-- 无新组件或方法
+**跳过如果**：
+- 在现有组件边界内的变更
+- 没有新组件或方法
 - 纯实现变更
 
-### 3.3 设计（单元规划/生成）- 执行条件：
-- 新数据模型或架构
+### 3.3 设计（单元规划/生成）- 执行如果：
+- 新数据模型或模式
 - API 变更或新端点
 - 复杂算法或业务逻辑
 - 状态管理变更
 - 多个包需要变更
 - 需要基础设施即代码更新
 
-**跳过条件**：
+**跳过如果**：
 - 简单逻辑变更
 - 仅 UI 变更
 - 配置更新
-- 直接实现
+- 直接的实现
 
-### 3.4 NFR 实现 - 执行条件：
-- 性能要求
+### 3.4 NFR 实现 - 执行如果：
+- 性能需求
 - 安全考虑
-- 可扩展性关注
-- 需要监控/可观察性
+- 可扩展性问题
+- 需要监控/可观测性
 
-**跳过条件**：
+**跳过如果**：
 - 现有 NFR 设置足够
-- 无新 NFR 要求
-- 对 NFR 无影响的简单变更
+- 没有新的 NFR 需求
+- 简单变更无 NFR 影响
 
-## 步骤 4：注意自适应详细程度
+## 步骤 4：注意自适应细节
 
 **参见 [depth-levels.md](../common/depth-levels.md) 了解自适应深度说明**
 
 对于将要执行的每个阶段：
-- 将创建所有定义的工件
-- 工件内的详细级别根据问题复杂性自适应
+- 将创建所有定义的产物
+- 产物内的详细级别根据问题复杂性自适应
 - 模型根据问题特征确定适当的详细程度
 
 ## 步骤 5：多模块协调分析（仅限棕地项目）
@@ -168,35 +168,35 @@
 
 ### 5.1 分析模块依赖关系
 - 检查构建系统依赖关系和依赖清单
-- 识别构建时与运行时依赖关系
-- 映射模块间的 API 合约和共享接口
+- 识别构建时 vs 运行时依赖关系
+- 映射模块之间的 API 契约和共享接口
 
 ### 5.2 确定更新策略
-基于依赖关系分析，决定：
-- **更新序列**：由于依赖关系必须首先更新哪些模块
+基于依赖分析，决定：
+- **更新顺序**：由于依赖关系，哪些模块必须首先更新
 - **并行化机会**：哪些模块可以同时更新
-- **协调要求**：版本兼容性、API 合约、部署顺序
-- **测试策略**：每模块与集成测试方法
+- **协调需求**：版本兼容性、API 契约、部署顺序
+- **测试策略**：每个模块 vs 集成测试方法
 - **回滚策略**：如果中途失败的恢复计划
 
 ### 5.3 记录协调计划
 ```markdown
-## 模块更新策略
-- **更新方法**：[顺序/并行/混合]
-- **关键路径**：[阻塞其他更新的模块]
-- **协调点**：[共享 API、基础设施、数据合约]
-- **测试检查点**：[何时验证集成]
+## Module Update Strategy
+- **Update Approach**: [Sequential/Parallel/Hybrid]
+- **Critical Path**: [Modules that block other updates]
+- **Coordination Points**: [Shared APIs, infrastructure, data contracts]
+- **Testing Checkpoints**: [When to validate integration]
 ```
 
 为每个受影响的模块识别：
-- **更新优先级**：必须首先更新 vs 可以稍后更新
-- **依赖约束**：它依赖什么，什么依赖它
-- **变更范围**：主要（破坏性）、次要（兼容）、补丁（修复）
+- **Update priority**: Must-update-first vs can-update-later
+- **Dependency constraints**: What it depends on, what depends on it
+- **Change scope**: Major (breaking), Minor (compatible), Patch (fixes)
 
 ## 步骤 6：生成工作流可视化
 
 创建 Mermaid 流程图显示：
-- 所有阶段的序列
+- 所有阶段按顺序
 - 每个条件阶段的 EXECUTE 或 SKIP 决定
 - 每个阶段状态的适当样式
 
@@ -215,8 +215,8 @@ linkStyle default stroke:#333,stroke-width:2px
 
 **样式指南**：
 - 已完成/始终执行：`fill:#4CAF50,stroke:#1B5E20,stroke-width:3px,color:#fff`（Material Green 白色文本）
-- 条件执行：`fill:#FFA726,stroke:#E65100,stroke-width:3px,stroke-dasharray: 5 5,color:#000`（Material Orange 黑色文本）
-- 条件跳过：`fill:#BDBDBD,stroke:#424242,stroke-width:2px,stroke-dasharray: 5 5,color:#000`（Material Gray 黑色文本）
+- 条件 EXECUTE：`fill:#FFA726,stroke:#E65100,stroke-width:3px,stroke-dasharray: 5 5,color:#000`（Material Orange 黑色文本）
+- 条件 SKIP：`fill:#BDBDBD,stroke:#424242,stroke-width:2px,stroke-dasharray: 5 5,color:#000`（Material Gray 黑色文本）
 - 开始/结束：`fill:#CE93D8,stroke:#6A1B9A,stroke-width:3px,color:#000`（Material Purple 黑色文本）
 - 阶段容器：使用较浅的 Material 颜色（INCEPTION：#BBDEFB，CONSTRUCTION：#C8E6C9，OPERATIONS：#FFF59D）
 
@@ -225,59 +225,59 @@ linkStyle default stroke:#333,stroke-width:2px
 创建 `aidlc-docs/inception/plans/execution-plan.md`：
 
 ```markdown
-# 执行计划
+# Execution Plan
 
-## 详细分析摘要
+## Detailed Analysis Summary
 
-### 转换范围（仅限棕地项目）
-- **转换类型**：[单组件/架构/基础设施]
-- **主要变更**：[描述]
-- **相关组件**：[列表]
+### Transformation Scope (Brownfield Only)
+- **Transformation Type**: [Single component/Architectural/Infrastructure]
+- **Primary Changes**: [Description]
+- **Related Components**: [List]
 
-### 变更影响评估
-- **面向用户的变更**：[是/否 - 描述]
-- **结构变更**：[是/否 - 描述]
-- **数据模型变更**：[是/否 - 描述]
-- **API 变更**：[是/否 - 描述]
-- **NFR 影响**：[是/否 - 描述]
+### Change Impact Assessment
+- **User-facing changes**: [Yes/No - Description]
+- **Structural changes**: [Yes/No - Description]
+- **Data model changes**: [Yes/No - Description]
+- **API changes**: [Yes/No - Description]
+- **NFR impact**: [Yes/No - Description]
 
-### 组件关系（仅限棕地项目）
-[组件依赖图]
+### Component Relationships (Brownfield Only)
+[Component dependency graph]
 
-### 风险评估
-- **风险级别**：[低/中/高/关键]
-- **回滚复杂性**：[容易/中等/困难]
-- **测试复杂性**：[简单/中等/复杂]
+### Risk Assessment
+- **Risk Level**: [Low/Medium/High/Critical]
+- **Rollback Complexity**: [Easy/Moderate/Difficult]
+- **Testing Complexity**: [Simple/Moderate/Complex]
 
-## 工作流可视化
+## Workflow Visualization
 
 ```mermaid
 flowchart TD
-    Start(["用户请求"])
+    Start(["User Request"])
     
-    subgraph INCEPTION["🔵 启动阶段"]
-        WD["工作区检测<br/><b>状态</b>"]
-        RE["逆向工程<br/><b>状态</b>"]
-        RA["需求分析<br/><b>状态</b>"]
-        US["用户故事<br/><b>状态</b>"]
-        WP["工作流规划<br/><b>状态</b>"]
-        AD["应用程序设计<br/><b>状态</b>"]
-        UP["单元规划<br/><b>状态</b>"]
-        UG["单元生成<br/><b>状态</b>"]
+    subgraph INCEPTION["🔵 INCEPTION PHASE"]
+        WD["Workspace Detection<br/><b>STATUS</b>"]
+        RE["Reverse Engineering<br/><b>STATUS</b>"]
+        RA["Requirements Analysis<br/><b>STATUS</b>"]
+        US["User Stories<br/><b>STATUS</b>"]
+        WP["Workflow Planning<br/><b>STATUS</b>"]
+        AD["Application Design<br/><b>STATUS</b>"]
+        UP["Units Planning<br/><b>STATUS</b>"]
+        UG["Units Generation<br/><b>STATUS</b>"]
     end
     
-    subgraph CONSTRUCTION["🟢 构建阶段"]
-        FD["功能设计<br/><b>状态</b>"]
-        NFRA["NFR 需求<br/><b>状态</b>"]
-        NFRD["NFR 设计<br/><b>状态</b>"]
-        ID["基础设施设计<br/><b>状态</b>"]
-        CP["代码规划<br/><b>执行</b>"]
-        CG["代码生成<br/><b>执行</b>"]
-        BT["构建和测试<br/><b>执行</b>"]
+    subgraph CONSTRUCTION["🟢 CONSTRUCTION PHASE"]
+        FD["Functional Design<br/><b>STATUS</b>"]
+        NFRA["NFR Requirements<br/><b>STATUS</b>"]
+        NFRD["NFR Design<br/><b>STATUS</b>"]
+        ID["Infrastructure Design<br/><b>STATUS</b>"]
+        CP["Code Planning<br/><b>EXECUTE</b>"]
+        CG["Code Generation<br/><b>EXECUTE</b>"]
+        BT["Build and Test<br/><b>EXECUTE</b>"]
     end
     
-    subgraph OPERATIONS["🟡 运营阶段"]
-        OPS["运营<br/><b>占位符</b>"]
+    subgraph OPERATIONS["🟡 OPERATIONS PHASE"]
+        OPS["Operations<br/><b>PLACEHOLDER</b>"]
     end
     
     Start --> WD
@@ -286,64 +286,64 @@ flowchart TD
     WP --> CP
     CP --> CG
     CG --> BT
-    BT --> End(["完成"])
+    BT --> End(["Complete"])
     
-    %% 用实际阶段状态（COMPLETED/SKIP/EXECUTE）替换 STATUS
-    %% 根据状态应用样式
+    %% Replace STATUS with COMPLETED, SKIP, EXECUTE as appropriate
+    %% Apply styling based on status
 ```
 
-**注意**：用实际阶段状态（COMPLETED/SKIP/EXECUTE）替换 STATUS 占位符并应用适当的样式
+**注意**：将 STATUS 占位符替换为实际阶段状态（COMPLETED/SKIP/EXECUTE）并应用适当的样式
 
-## 要执行的阶段
+## Phases to Execute
 
-### 🔵 启动阶段
-- [x] 工作区检测（已完成）
-- [x] 逆向工程（已完成/已跳过）
-- [x] 需求详述（已完成）
-- [x] 用户故事（已完成/已跳过）
-- [x] 执行计划（进行中）
-- [ ] 应用程序设计 - [执行/跳过]
-  - **理由**：[为什么执行或跳过]
-- [ ] 单元规划 - [执行/跳过]
-  - **理由**：[为什么执行或跳过]
-- [ ] 单元生成 - [执行/跳过]
-  - **理由**：[为什么执行或跳过]
+### 🔵 INCEPTION PHASE
+- [x] Workspace Detection (COMPLETED)
+- [x] Reverse Engineering (COMPLETED/SKIPPED)
+- [x] Requirements Elaboration (COMPLETED)
+- [x] User Stories (COMPLETED/SKIPPED)
+- [x] Execution Plan (IN PROGRESS)
+- [ ] Application Design - [EXECUTE/SKIP]
+  - **Rationale**: [Why executing or skipping]
+- [ ] Units Planning - [EXECUTE/SKIP]
+  - **Rationale**: [Why executing or skipping]
+- [ ] Units Generation - [EXECUTE/SKIP]
+  - **Rationale**: [Why executing or skipping]
 
-### 🟢 构建阶段
-- [ ] 功能设计 - [执行/跳过]
-  - **理由**：[为什么执行或跳过]
-- [ ] NFR 需求 - [执行/跳过]
-  - **理由**：[为什么执行或跳过]
-- [ ] NFR 设计 - [执行/跳过]
-  - **理由**：[为什么执行或跳过]
-- [ ] 基础设施设计 - [执行/跳过]
-  - **理由**：[为什么执行或跳过]
-- [ ] 代码规划 - 执行（始终）
-  - **理由**：需要实现方法
-- [ ] 代码生成 - 执行（始终）
-  - **理由**：需要代码实现
-- [ ] 构建和测试 - 执行（始终）
-  - **理由**：需要构建、测试和验证
+### 🟢 CONSTRUCTION PHASE
+- [ ] Functional Design - [EXECUTE/SKIP]
+  - **Rationale**: [Why executing or skipping]
+- [ ] NFR Requirements - [EXECUTE/SKIP]
+  - **Rationale**: [Why executing or skipping]
+- [ ] NFR Design - [EXECUTE/SKIP]
+  - **Rationale**: [Why executing or skipping]
+- [ ] Infrastructure Design - [EXECUTE/SKIP]
+  - **Rationale**: [Why executing or skipping]
+- [ ] Code Planning - EXECUTE (ALWAYS)
+  - **Rationale**: Implementation approach needed
+- [ ] Code Generation - EXECUTE (ALWAYS)
+  - **Rationale**: Code implementation needed
+- [ ] Build and Test - EXECUTE (ALWAYS)
+  - **Rationale**: Build, test, and verification needed
 
-### 🟡 运营阶段
-- [ ] 运营 - 占位符
-  - **理由**：未来部署和监控工作流
+### 🟡 OPERATIONS PHASE
+- [ ] Operations - PLACEHOLDER
+  - **Rationale**: Future deployment and monitoring workflows
 
-## 包变更序列（仅限棕地项目）
-[如适用，列出带依赖关系的包更新序列]
+## Package Change Sequence (Brownfield Only)
+[If applicable, list package update sequence with dependencies]
 
-## 预估时间线
-- **总阶段数**：[数量]
-- **预估持续时间**：[时间估计]
+## Estimated Timeline
+- **Total Phases**: [Number]
+- **Estimated Duration**: [Time estimate]
 
-## 成功标准
-- **主要目标**：[主要目标]
-- **关键交付物**：[列表]
-- **质量门**：[列表]
+## Success Criteria
+- **Primary Goal**: [Main objective]
+- **Key Deliverables**: [List]
+- **Quality Gates**: [List]
 
-[如果是棕地项目]
-- **集成测试**：所有组件协同工作
-- **运营就绪**：监控、日志记录、警报正常工作
+[IF brownfield]
+- **Integration Testing**: All components working together
+- **Operational Readiness**: Monitoring, logging, alerting working
 ```
 
 ## 步骤 8：初始化状态跟踪
@@ -351,129 +351,129 @@ flowchart TD
 更新 `aidlc-docs/aidlc-state.md`：
 
 ```markdown
-# AI-DLC 状态跟踪
+# AI-DLC State Tracking
 
-## 项目信息
-- **项目类型**：[绿地/棕地]
-- **开始日期**：[ISO 时间戳]
-- **当前阶段**：启动 - 工作流规划
+## Project Information
+- **Project Type**: [Greenfield/Brownfield]
+- **Start Date**: [ISO timestamp]
+- **Current Stage**: INCEPTION - Workflow Planning
 
-## 执行计划摘要
-- **总阶段数**：[数量]
-- **要执行的阶段**：[列表]
-- **要跳过的阶段**：[带原因的列表]
+## Execution Plan Summary
+- **Total Stages**: [Number]
+- **Stages to Execute**: [List]
+- **Stages to Skip**: [List with reasons]
 
-## 阶段进度
+## Stage Progress
 
-### 🔵 启动阶段
-- [x] 工作区检测
-- [x] 逆向工程（如适用）
-- [x] 需求分析
-- [x] 用户故事（如适用）
-- [x] 工作流规划
-- [ ] 应用程序设计 - [执行/跳过]
-- [ ] 单元规划 - [执行/跳过]
-- [ ] 单元生成 - [执行/跳过]
+### 🔵 INCEPTION PHASE
+- [x] Workspace Detection
+- [x] Reverse Engineering (if applicable)
+- [x] Requirements Analysis
+- [x] User Stories (if applicable)
+- [x] Workflow Planning
+- [ ] Application Design - [EXECUTE/SKIP]
+- [ ] Units Planning - [EXECUTE/SKIP]
+- [ ] Units Generation - [EXECUTE/SKIP]
 
-### 🟢 构建阶段
-- [ ] 功能设计 - [执行/跳过]
-- [ ] NFR 需求 - [执行/跳过]
-- [ ] NFR 设计 - [执行/跳过]
-- [ ] 基础设施设计 - [执行/跳过]
-- [ ] 代码规划 - 执行
-- [ ] 代码生成 - 执行
-- [ ] 构建和测试 - 执行
+### 🟢 CONSTRUCTION PHASE
+- [ ] Functional Design - [EXECUTE/SKIP]
+- [ ] NFR Requirements - [EXECUTE/SKIP]
+- [ ] NFR Design - [EXECUTE/SKIP]
+- [ ] Infrastructure Design - [EXECUTE/SKIP]
+- [ ] Code Planning - EXECUTE
+- [ ] Code Generation - EXECUTE
+- [ ] Build and Test - EXECUTE
 
-### 🟡 运营阶段
-- [ ] 运营 - 占位符
+### 🟡 OPERATIONS PHASE
+- [ ] Operations - PLACEHOLDER
 
-## 当前状态
-- **生命周期阶段**：启动
-- **当前阶段**：工作流规划完成
-- **下一阶段**：[要执行的下一阶段]
-- **状态**：准备继续
+## Current Status
+- **Lifecycle Phase**: INCEPTION
+- **Current Stage**: Workflow Planning Complete
+- **Next Stage**: [Next stage to execute]
+- **Status**: Ready to proceed
 ```
 
-## 步骤 9：向用户展示计划
+## 步骤 9：向用户呈现计划
 
 ```markdown
-# 📋 工作流规划完成
+# 📋 Workflow Planning Complete
 
-我已基于以下内容创建了综合执行计划：
-- 您的请求：[摘要]
-- 现有系统：[如果是棕地项目的摘要]
-- 需求：[如果已执行的摘要]
-- 用户故事：[如果已执行的摘要]
+I've created a comprehensive execution plan based on:
+- Your request: [Summary]
+- Existing system: [Summary if brownfield]
+- Requirements: [Summary if executed]
+- User stories: [Summary if executed]
 
-**详细分析**：
-- 风险级别：[级别]
-- 影响：[关键影响摘要]
-- 受影响的组件：[列表]
+**Detailed Analysis**:
+- Risk level: [Level]
+- Impact: [Summary of key impacts]
+- Components affected: [List]
 
-**推荐执行计划**：
+**Recommended Execution Plan**:
 
-我建议执行 [X] 个阶段：
+I recommend executing [X] stages:
 
-🔵 **启动阶段：**
-1. [阶段名称] - *理由：* [为什么执行]
-2. [阶段名称] - *理由：* [为什么执行]
+🔵 **INCEPTION PHASE:**
+1. [Stage name] - *Rationale:* [Why executing]
+2. [Stage name] - *Rationale:* [Why executing]
 ...
 
-🟢 **构建阶段：**
-3. [阶段名称] - *理由：* [为什么执行]
-4. [阶段名称] - *理由：* [为什么执行]
+🟢 **CONSTRUCTION PHASE:**
+3. [Stage name] - *Rationale:* [Why executing]
+4. [Stage name] - *Rationale:* [Why executing]
 ...
 
-我建议跳过 [Y] 个阶段：
+I recommend skipping [Y] stages:
 
-🔵 **启动阶段：**
-1. [阶段名称] - *理由：* [为什么跳过]
-2. [阶段名称] - *理由：* [为什么跳过]
+🔵 **INCEPTION PHASE:**
+1. [Stage name] - *Rationale:* [Why skipping]
+2. [Stage name] - *Rationale:* [Why skipping]
 ...
 
-🟢 **构建阶段：**
-3. [阶段名称] - *理由：* [为什么跳过]
-4. [阶段名称] - *理由：* [为什么跳过]
+🟢 **CONSTRUCTION PHASE:**
+3. [Stage name] - *Rationale:* [Why skipping]
+4. [Stage name] - *Rationale:* [Why skipping]
 ...
 
-[如果是有多个包的棕地项目]
-**推荐包更新序列**：
-1. [包] - [原因]
-2. [包] - [原因]
+[IF brownfield with multiple packages]
+**Recommended Package Update Sequence**:
+1. [Package] - [Reason]
+2. [Package] - [Reason]
 ...
 
-**预估时间线**：[持续时间]
+**Estimated Timeline**: [Duration]
 
-> **📋 <u>**需要审查：**</u>**  
-> 请检查执行计划：`aidlc-docs/inception/plans/execution-plan.md`
+> **📋 <u>**REVIEW REQUIRED:**</u>**  
+> Please examine the execution plan at: `aidlc-docs/inception/plans/execution-plan.md`
 
-> **🚀 <u>**下一步？**</u>**
+> **🚀 <u>**WHAT'S NEXT?**</u>**
 >
-> **您可以：**
+> **You may:**
 >
-> 🔧 **请求变更** - 如需要，要求修改执行计划
-> [如果有任何阶段被跳过：]
-> 📝 **添加跳过的阶段** - 选择包含当前标记为跳过的阶段
-> ✅ **批准并继续** - 批准计划并继续到 **[下一阶段名称]**
+> 🔧 **Request Changes** - Ask for modifications to the execution plan if required
+> [IF any stages are skipped:]
+> 📝 **Add Skipped Stages** - Choose to include stages currently marked as SKIP
+> ✅ **Approve & Continue** - Approve plan and proceed to **[Next Stage Name]**
 ```
 
 ## 步骤 10：处理用户响应
 
-- **如果批准**：继续执行计划中的下一阶段
+- **如果批准**：进入执行计划中的下一阶段
 - **如果请求变更**：更新执行计划并重新确认
-- **如果用户想强制包含/排除阶段**：相应更新计划
+- **如果用户想要强制包含/排除阶段**：相应更新计划
 
 ## 步骤 11：记录交互
 
 在 `aidlc-docs/audit.md` 中记录：
 
 ```markdown
-## 工作流规划 - 批准
-**时间戳**：[ISO 时间戳]
-**AI 提示**："准备继续执行此计划吗？"
-**用户响应**："[用户的完整原始响应]"
-**状态**：[已批准/请求变更]
-**上下文**：已创建工作流计划，包含 [X] 个要执行的阶段
+## Workflow Planning - Approval
+**Timestamp**: [ISO timestamp]
+**AI Prompt**: "Ready to proceed with this plan?"
+**User Response**: "[User's COMPLETE RAW response]"
+**Status**: [Approved/Changes Requested]
+**Context**: Workflow plan created with [X] stages to execute
 
 ---
 ```
