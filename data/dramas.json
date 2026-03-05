@@ -1,0 +1,170 @@
+[
+  {
+    "id": 1,
+    "title": "都市逆袭之路",
+    "cover": "https://picsum.photos/seed/drama1/400/560",
+    "description": "一个普通上班族意外获得神秘能力，从此开启了逆袭人生。面对职场阴谋和商业暗战，他能否一路过关斩将，登上人生巅峰？",
+    "category": "都市",
+    "popularity": 9850,
+    "updateTime": "2026-03-04",
+    "totalEpisodes": 5,
+    "episodes": [
+      { "ep": 1, "title": "意外觉醒", "duration": "03:25", "url": "https://www.w3schools.com/html/mov_bbb.mp4" },
+      { "ep": 2, "title": "初露锋芒", "duration": "03:10", "url": "https://www.w3schools.com/html/mov_bbb.mp4" },
+      { "ep": 3, "title": "暗流涌动", "duration": "03:45", "url": "https://www.w3schools.com/html/mov_bbb.mp4" },
+      { "ep": 4, "title": "绝地反击", "duration": "03:30", "url": "https://www.w3schools.com/html/mov_bbb.mp4" },
+      { "ep": 5, "title": "巅峰对决", "duration": "04:00", "url": "https://www.w3schools.com/html/mov_bbb.mp4" }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "甜蜜暗恋三十天",
+    "cover": "https://picsum.photos/seed/drama2/400/560",
+    "description": "校园里最不起眼的女生暗恋了校草三年，一次意外让两人被迫同桌三十天。从互相嫌弃到心动不已，这场甜蜜暗恋终于迎来转机。",
+    "category": "爱情",
+    "popularity": 9200,
+    "updateTime": "2026-03-03",
+    "totalEpisodes": 4,
+    "episodes": [
+      { "ep": 1, "title": "命运同桌", "duration": "03:15", "url": "https://www.w3schools.com/html/mov_bbb.mp4" },
+      { "ep": 2, "title": "心动瞬间", "duration": "03:20", "url": "https://www.w3schools.com/html/mov_bbb.mp4" },
+      { "ep": 3, "title": "误会重重", "duration": "03:35", "url": "https://www.w3schools.com/html/mov_bbb.mp4" },
+      { "ep": 4, "title": "真心告白", "duration": "03:50", "url": "https://www.w3schools.com/html/mov_bbb.mp4" }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "重生之商界传奇",
+    "cover": "https://picsum.photos/seed/drama3/400/560",
+    "description": "商业天才意外重生回十年前，凭借前世记忆和超凡智慧，在商界掀起一场惊天风暴。这一次，他要改写所有人的命运。",
+    "category": "都市",
+    "popularity": 8800,
+    "updateTime": "2026-03-02",
+    "totalEpisodes": 6,
+    "episodes": [
+      { "ep": 1, "title": "重回起点", "duration": "03:20", "url": "https://www.w3schools.com/html/mov_bbb.mp4" },
+      { "ep": 2, "title": "第一桶金", "duration": "03:15", "url": "https://www.w3schools.com/html/mov_bbb.mp4" },
+      { "ep": 3, "title": "商战初起", "duration": "03:40", "url": "https://www.w3schools.com/html/mov_bbb.mp4" },
+      { "ep": 4, "title": "暗中布局", "duration": "03:25", "url": "https://www.w3schools.com/html/mov_bbb.mp4" },
+      { "ep": 5, "title": "决战时刻", "duration": "03:55", "url": "https://www.w3schools.com/html/mov_bbb.mp4" },
+      { "ep": 6, "title": "传奇落幕", "duration": "04:10", "url": "https://www.w3schools.com/html/mov_bbb.mp4" }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "古堡迷踪",
+    "cover": "https://picsum.photos/seed/drama4/400/560",
+    "description": "五个年轻人受邀前往一座百年古堡参加神秘聚会，却发现自己被困其中。随着一个个谜题被揭开，隐藏在古堡中的惊天秘密逐渐浮出水面。",
+    "category": "悬疑",
+    "popularity": 8500,
+    "updateTime": "2026-03-01",
+    "totalEpisodes": 5,
+    "episodes": [
+      { "ep": 1, "title": "神秘邀请", "duration": "03:30", "url": "https://www.w3schools.com/html/mov_bbb.mp4" },
+      { "ep": 2, "title": "第一个谜题", "duration": "03:25", "url": "https://www.w3schools.com/html/mov_bbb.mp4" },
+      { "ep": 3, "title": "消失的客人", "duration": "03:45", "url": "https://www.w3schools.com/html/mov_bbb.mp4" },
+      { "ep": 4, "title": "真相大白", "duration": "03:35", "url": "https://www.w3schools.com/html/mov_bbb.mp4" },
+      { "ep": 5, "title": "最终逃脱", "duration": "04:05", "url": "https://www.w3schools.com/html/mov_bbb.mp4" }
+    ]
+  },
+  {
+    "id": 5,
+    "title": "闪婚总裁的秘密",
+    "cover": "https://picsum.photos/seed/drama5/400/560",
+    "description": "为了完成爷爷的遗愿，霸道总裁与平凡女孩闪婚。婚后两人从陌生到熟悉，从抗拒到心动，一段甜蜜又虐心的爱情故事就此展开。",
+    "category": "爱情",
+    "popularity": 9500,
+    "updateTime": "2026-03-05",
+    "totalEpisodes": 5,
+    "episodes": [
+      { "ep": 1, "title": "闪婚之约", "duration": "03:20", "url": "https://www.w3schools.com/html/mov_bbb.mp4" },
+      { "ep": 2, "title": "同居生活", "duration": "03:30", "url": "https://www.w3schools.com/html/mov_bbb.mp4" },
+      { "ep": 3, "title": "心动信号", "duration": "03:15", "url": "https://www.w3schools.com/html/mov_bbb.mp4" },
+      { "ep": 4, "title": "身份曝光", "duration": "03:45", "url": "https://www.w3schools.com/html/mov_bbb.mp4" },
+      { "ep": 5, "title": "真爱无敌", "duration": "04:00", "url": "https://www.w3schools.com/html/mov_bbb.mp4" }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "笑动校园",
+    "cover": "https://picsum.photos/seed/drama6/400/560",
+    "description": "转学生来到新学校，凭借搞笑天赋迅速成为校园红人。一系列令人捧腹的校园趣事接连上演，笑料不断的同时也收获了珍贵的友情。",
+    "category": "喜剧",
+    "popularity": 7800,
+    "updateTime": "2026-02-28",
+    "totalEpisodes": 4,
+    "episodes": [
+      { "ep": 1, "title": "新生驾到", "duration": "03:10", "url": "https://www.w3schools.com/html/mov_bbb.mp4" },
+      { "ep": 2, "title": "才艺大赛", "duration": "03:25", "url": "https://www.w3schools.com/html/mov_bbb.mp4" },
+      { "ep": 3, "title": "整蛊大战", "duration": "03:35", "url": "https://www.w3schools.com/html/mov_bbb.mp4" },
+      { "ep": 4, "title": "毕业季", "duration": "03:50", "url": "https://www.w3schools.com/html/mov_bbb.mp4" }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "午夜来电",
+    "cover": "https://picsum.photos/seed/drama7/400/560",
+    "description": "每到午夜十二点，她都会接到一个神秘电话。电话那头的声音预言了即将发生的危险事件。她必须在天亮前找到真相，否则将永远困在这个循环中。",
+    "category": "悬疑",
+    "popularity": 8200,
+    "updateTime": "2026-02-25",
+    "totalEpisodes": 4,
+    "episodes": [
+      { "ep": 1, "title": "第一通电话", "duration": "03:30", "url": "https://www.w3schools.com/html/mov_bbb.mp4" },
+      { "ep": 2, "title": "时间循环", "duration": "03:40", "url": "https://www.w3schools.com/html/mov_bbb.mp4" },
+      { "ep": 3, "title": "线索浮现", "duration": "03:25", "url": "https://www.w3schools.com/html/mov_bbb.mp4" },
+      { "ep": 4, "title": "打破循环", "duration": "04:00", "url": "https://www.w3schools.com/html/mov_bbb.mp4" }
+    ]
+  },
+  {
+    "id": 8,
+    "title": "职场女王养成记",
+    "cover": "https://picsum.photos/seed/drama8/400/560",
+    "description": "初入职场的小白兔，在经历了背叛、打压和挫折后，一步步成长为叱咤风云的职场女王。她用实力证明，最好的复仇就是活得精彩。",
+    "category": "都市",
+    "popularity": 8900,
+    "updateTime": "2026-03-04",
+    "totalEpisodes": 5,
+    "episodes": [
+      { "ep": 1, "title": "职场新人", "duration": "03:15", "url": "https://www.w3schools.com/html/mov_bbb.mp4" },
+      { "ep": 2, "title": "暗箭难防", "duration": "03:30", "url": "https://www.w3schools.com/html/mov_bbb.mp4" },
+      { "ep": 3, "title": "绝地反击", "duration": "03:40", "url": "https://www.w3schools.com/html/mov_bbb.mp4" },
+      { "ep": 4, "title": "步步为营", "duration": "03:25", "url": "https://www.w3schools.com/html/mov_bbb.mp4" },
+      { "ep": 5, "title": "女王登场", "duration": "04:15", "url": "https://www.w3schools.com/html/mov_bbb.mp4" }
+    ]
+  },
+  {
+    "id": 9,
+    "title": "穿越千年的约定",
+    "cover": "https://picsum.photos/seed/drama9/400/560",
+    "description": "现代女孩意外穿越到古代，与一位冷面王爷相遇。两人从互相看不顺眼到生死相依，跨越千年的爱情能否经受住命运的考验？",
+    "category": "爱情",
+    "popularity": 9100,
+    "updateTime": "2026-02-27",
+    "totalEpisodes": 6,
+    "episodes": [
+      { "ep": 1, "title": "意外穿越", "duration": "03:20", "url": "https://www.w3schools.com/html/mov_bbb.mp4" },
+      { "ep": 2, "title": "王府风云", "duration": "03:35", "url": "https://www.w3schools.com/html/mov_bbb.mp4" },
+      { "ep": 3, "title": "情愫暗生", "duration": "03:25", "url": "https://www.w3schools.com/html/mov_bbb.mp4" },
+      { "ep": 4, "title": "宫廷阴谋", "duration": "03:45", "url": "https://www.w3schools.com/html/mov_bbb.mp4" },
+      { "ep": 5, "title": "生死相依", "duration": "03:50", "url": "https://www.w3schools.com/html/mov_bbb.mp4" },
+      { "ep": 6, "title": "千年之约", "duration": "04:20", "url": "https://www.w3schools.com/html/mov_bbb.mp4" }
+    ]
+  },
+  {
+    "id": 10,
+    "title": "爆笑合租日记",
+    "cover": "https://picsum.photos/seed/drama10/400/560",
+    "description": "三个性格迥异的年轻人因为租房被迫成为室友。一个洁癖、一个邋遢、一个社恐，每天都在上演令人啼笑皆非的合租日常。",
+    "category": "喜剧",
+    "popularity": 7500,
+    "updateTime": "2026-02-20",
+    "totalEpisodes": 4,
+    "episodes": [
+      { "ep": 1, "title": "奇葩室友", "duration": "03:15", "url": "https://www.w3schools.com/html/mov_bbb.mp4" },
+      { "ep": 2, "title": "厨房大战", "duration": "03:20", "url": "https://www.w3schools.com/html/mov_bbb.mp4" },
+      { "ep": 3, "title": "深夜惊魂", "duration": "03:30", "url": "https://www.w3schools.com/html/mov_bbb.mp4" },
+      { "ep": 4, "title": "不舍离别", "duration": "03:45", "url": "https://www.w3schools.com/html/mov_bbb.mp4" }
+    ]
+  }
+]
